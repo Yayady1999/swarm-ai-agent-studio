@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg-canvas: #09090b;
+  --color-bg-sidebar: #0d0d10;
+  --color-bg-surface: #121216;
+  --color-bg-elevated: #17171c;
+  --color-bg-input: #0e0e12;
+  --color-border-hairline: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+}
+
+:root {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --sidebar: #0d0d10;
+  --surface: #121216;
+  --elevated: #17171c;
+  --input-bg: #0e0e12;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.12);
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+}
+
+* {
+  border-color: var(--border-hairline);
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Tactile dark surface utility */
+.surface-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0.008) 100%), var(--surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px -16px rgba(0, 0, 0, 0.7);
+}
+
+.surface-card-hover {
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.surface-card-hover:hover {
+  border-color: var(--border-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.038) 0%, rgba(255, 255, 255, 0.015) 100%), var(--elevated);
+}
+
+/* Markdown output prose */
+.swarm-prose {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #d4d4d8;
+}
+.swarm-prose h1,
+.swarm-prose h2,
+.swarm-prose h3,
+.swarm-prose h4 {
+  color: #f4f4f5;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+}
+.swarm-prose h1 { font-size: 1.25rem; }
+.swarm-prose h2 { font-size: 1.08rem; }
+.swarm-prose h3 { font-size: 0.96rem; }
+.swarm-prose p { margin-bottom: 0.75em; }
+.swarm-prose ul,
+.swarm-prose ol {
+  margin: 0.4em 0 0.8em 1.25em;
+  list-style: disc;
+}
+.swarm-prose ol { list-style: decimal; }
+.swarm-prose li { margin-bottom: 0.25em; }
+.swarm-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  color: #e4e4e7;
+}
+.swarm-prose pre {
+  background: #0a0a0d;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.75em 0;
+}
+.swarm-prose pre code {
+  background: transparent;
+  padding: 0;
+}
+.swarm-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85em 0;
+  font-size: 0.83rem;
+}
+.swarm-prose th,
+.swarm-prose td {
+  border: 1px solid var(--border-hairline);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+.swarm-prose th {
+  background: rgba(255, 255, 255, 0.04);
+  color: #f4f4f5;
+  font-weight: 500;
+}
+.swarm-prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.85rem;
+  color: #a1a1aa;
+  margin: 0.75em 0;
+}
+.swarm-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+
+/* React Flow dark adjustments */
+.react-flow__controls {
+  background: #121216 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+.react-flow__controls-button {
+  background: #121216 !important;
+  color: #d4d4d8 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.react-flow__controls-button:hover {
+  background: #1d1d24 !important;
+}
+.react-flow__minimap {
+  background: #0d0d10 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+}
+.react-flow__attribution { display: none !important; }
